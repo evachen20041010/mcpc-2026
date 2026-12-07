@@ -1,87 +1,124 @@
 ---
-/** 決賽交通資訊：大會接駁車（時間暫定） */
-const shuttleRoutes = [
-  {
-    direction: "往程",
-    route: "高鐵臺中站 → 國立中興大學",
-    departures: [
-      { label: "第 1 班", time: "08:50" },
-      { label: "第 2 班", time: "09:10" },
-    ],
-  },
-  {
-    direction: "返程",
-    route: "國立中興大學 → 高鐵臺中站",
-    departures: [{ label: "第 1 班", time: "16:30" }],
-  },
+const outboundTrips = [
+  { label: "第 1 班", time: "08:50" },
+  { label: "第 2 班", time: "09:10" },
 ];
+
+const returnTrips = [{ label: "第 1 班", time: "16:30" }];
+
+const pickupImage = "/images/hsr_taichung_4a_shuttle_pickup.png";
 ---
 
 <section
-  aria-labelledby="shuttle-bus-heading"
-  class="relative overflow-hidden bg-slate-50 pb-20"
+  id="shuttle-bus"
+  aria-labelledby="shuttle-bus-title"
+  class="relative overflow-hidden bg-slate-50 pb-20 pt-4 lg:pb-24"
 >
-  <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div
-      class="min-w-0 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
-    >
-      <div class="mb-8 flex flex-wrap items-center gap-3">
-        <div class="min-w-0">
-          <h2
-            id="shuttle-bus-heading"
-            class="break-words text-2xl font-black leading-snug text-slate-800 sm:text-3xl"
-          >
-            大會接駁車
-          </h2>
-        </div>
-        <span
-          class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800"
-        >
-          時間暫定
-        </span>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+      <!-- 大會接駁車標題 -->
+      <div class="mb-7">
+        <p class="mb-2 text-sm font-bold tracking-[0.18em] text-primary/80">
+          SHUTTLE BUS
+        </p>
+        <h2 id="shuttle-bus-title" class="text-2xl font-black text-slate-800 sm:text-3xl">
+          大會接駁車
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">
+          高鐵臺中站與國立中興大學之間的接駁服務，單程車程約 30～40 分鐘。
+        </p>
       </div>
 
+      <!-- 往程及返程時刻表：桌機並排，手機上下排列 -->
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {
-          shuttleRoutes.map((item) => (
-            <article class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
-              <div class="mb-3 flex flex-wrap items-center gap-3">
-                <span class="rounded-lg bg-primary/10 px-3 py-1 text-sm font-black text-primary">
-                  {item.direction}
-                </span>
-                <p class="text-xs font-medium text-slate-500">
-                  車程約 30～40 分鐘
-                </p>
+        <div class="min-w-0 rounded-2xl border border-sky-100 bg-sky-50/50 p-5 sm:p-6">
+          <div class="mb-5">
+            <span class="mb-2 inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+              往程
+            </span>
+            <h3 class="break-words text-lg font-bold leading-relaxed text-slate-800 sm:text-xl">
+              高鐵臺中站 → 國立中興大學
+            </h3>
+          </div>
+          <div class="space-y-3">
+            {outboundTrips.map((trip) => (
+              <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3">
+                <div class="min-w-0">
+                  <p class="font-bold text-slate-700">{trip.label}</p>
+                  <p class="text-xs text-slate-500">出發時間</p>
+                </div>
+                <time class="shrink-0 text-2xl font-black tabular-nums text-primary" datetime={trip.time}>
+                  {trip.time}
+                </time>
               </div>
+            ))}
+          </div>
+        </div>
 
-              <h3 class="mb-5 break-words text-base font-bold leading-relaxed text-slate-800 sm:text-lg">
-                {item.route}
-              </h3>
-
-              <div class="space-y-3 border-t border-slate-200 pt-4">
-                {item.departures.map((departure) => (
-                  <div class="flex min-w-0 items-center justify-between gap-3 rounded-xl bg-white px-4 py-3">
-                    <div class="min-w-0">
-                      <p class="font-bold text-slate-700">{departure.label}</p>
-                      <p class="text-xs text-slate-500">出發時間</p>
-                    </div>
-                    <time
-                      class="shrink-0 font-mono text-xl font-black tabular-nums text-primary sm:text-2xl"
-                      datetime={departure.time}
-                    >
-                      {departure.time}
-                    </time>
-                  </div>
-                ))}
+        <div class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+          <div class="mb-5">
+            <span class="mb-2 inline-flex rounded-full bg-slate-200 px-3 py-1 text-xs font-bold text-slate-700">
+              返程
+            </span>
+            <h3 class="break-words text-lg font-bold leading-relaxed text-slate-800 sm:text-xl">
+              國立中興大學 → 高鐵臺中站
+            </h3>
+          </div>
+          <div class="space-y-3">
+            {returnTrips.map((trip) => (
+              <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3">
+                <div class="min-w-0">
+                  <p class="font-bold text-slate-700">{trip.label}</p>
+                  <p class="text-xs text-slate-500">出發時間</p>
+                </div>
+                <time class="shrink-0 text-2xl font-black tabular-nums text-primary" datetime={trip.time}>
+                  {trip.time}
+                </time>
               </div>
-            </article>
-          ))
-        }
+            ))}
+          </div>
+        </div>
       </div>
 
-      <p class="mt-6 break-words text-sm leading-relaxed text-amber-800">
-        ※ 接駁車時間目前為暫定，實際發車時間及搭乘地點請以主辦單位最新公告為準。
-      </p>
+      <!-- 集合說明與地點照片 -->
+      <div class="mt-8 border-t border-slate-200 pt-8">
+        <h3 class="mb-4 break-words text-xl font-black text-slate-800 sm:text-2xl">
+          接駁車集合地點
+        </h3>
+
+        <div class="mb-6 rounded-2xl border border-primary/15 bg-sky-50/50 p-5 sm:p-6">
+          <p class="mb-3 break-words text-lg font-black text-primary sm:text-xl">
+            高鐵臺中站 4A 出口
+          </p>
+          <p class="break-words text-sm leading-7 text-slate-700 sm:text-base sm:leading-8">
+            當日將安排工作人員於 4A 出口手持「2026 行動通訊實務競賽」指示牌，
+            引導搭乘接駁車的人員前往乘車處，請於發車時間前抵達集合地點。
+          </p>
+        </div>
+
+        <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <a
+            href={pickupImage}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="開啟高鐵臺中站 4A 出口與遊覽車位置示意圖原圖"
+            class="block"
+          >
+            <img
+              src={pickupImage}
+              alt="高鐵臺中站 4A 出口與遊覽車位置示意圖：綠色箭頭指向 4A 出口，紅色箭頭指向遊覽車停靠位置"
+              width="1249"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              class="block h-auto w-full object-contain"
+            />
+          </a>
+          <figcaption class="px-4 py-3 text-center text-xs leading-relaxed text-slate-500 sm:text-sm">
+            高鐵臺中站 4A 出口與接駁車乘車位置示意圖（點擊圖片可放大查看）
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
